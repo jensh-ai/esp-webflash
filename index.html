@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP-Flasher</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1b1e);--ink:light-dark(#0d1b1e,#e8f1f2);--soft:light-dark(#4c6266,#9db4b8);--line:light-dark(#c4d1d3,#2c454a);--main:#e7352c}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{margin:0;font-size:30px;line-height:1.1}
+p{margin:8px 0}
+.soft{color:var(--soft)}
+section{margin-top:24px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,button,select{font:inherit;min-height:48px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:inherit;padding:10px 14px}
+input,select{width:100%}
+option{background:var(--bg)}
+button{font-weight:600;cursor:pointer;flex:1 1 150px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2a8f9d;outline-offset:2px}
+#flash{background:var(--main);border-color:var(--main);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+progress{width:100%;height:14px;accent-color:var(--main)}
+#status{font-weight:600;min-height:1.5em}
+#status.good{color:light-dark(#14734a,#6fdcaa)}
+#status.bad{color:light-dark(#b3261e,#ff9d94)}
+#log{height:38vh;min-height:200px;overflow:auto;margin:10px 0;padding:12px;border-radius:8px;background:#0d1b1e;color:#d7e6e8;font:13px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>ESP-Flasher</h1>
+<p class="soft">Flasht ESP32-Boards direkt aus Chrome, am Handy und am PC.</p>
+
+<section>
+	<label for="file">Firmware-Datei (.bin)</label>
+	<input id="file" type="file" accept=".bin,application/octet-stream">
+	<p id="name" class="soft"></p>
+	<button id="forget" type="button" hidden>Datei vergessen</button>
+	<label for="address" style="margin-top:14px">Adresse</label>
+	<input id="address" value="0x0" autocomplete="off" spellcheck="false">
+	<label for="way" style="margin-top:14px">Verbindung</label>
+	<select id="way">
+		<option value="usb">WebUSB (Android, nur eingebautes USB: C3, S3, C6, H2)</option>
+		<option value="serial">Web Serial (PC, alle Boards)</option>
+	</select>
+</section>
+
+<section>
+	<div class="row">
+		<button id="flash" type="button">Flashen</button>
+		<button id="monitor" type="button">Log anzeigen</button>
+	</div>
+	<p id="status" role="status">Wähl zuerst eine Datei.</p>
+	<progress id="bar" max="1" value="0" hidden></progress>
+	<pre id="log" tabindex="0" aria-label="Log"></pre>
+	<div class="row"><button id="copy" type="button">Log kopieren</button></div>
+	<p class="soft">Die Datei bleibt in deinem Browser und wird nicht hochgeladen. <a href="https://github.com/jensh-ai/esp-webflash" style="color:inherit">Quellcode</a>. Zum Flashen dient <a href="https://github.com/espressif/esptool-js" style="color:inherit">esptool-js</a> von Espressif (Apache 2.0).</p>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
